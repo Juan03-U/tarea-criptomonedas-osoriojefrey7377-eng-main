@@ -1,0 +1,94 @@
+{
+  "tests": [
+    {
+      "name": "Compilación del proyecto",
+      "setup": "",
+      "run": "mvn clean compile",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 5
+    },
+    {
+      "name": "Tests: Clase Operacion",
+      "setup": "",
+      "run": "mvn test -Dtest=OperacionTest",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 20
+    },
+    {
+      "name": "Tests: Cálculos de Cantidad (Criptomoneda)",
+      "setup": "",
+      "run": "mvn test -Dtest=CriptomonedaTest#testGetCantidad*",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 10
+    },
+    {
+      "name": "Tests: Cálculos Financieros (Criptomoneda)",
+      "setup": "",
+      "run": "mvn test -Dtest=CriptomonedaTest#testGetDinero*,CriptomonedaTest#testGetPrecioPromedio*,CriptomonedaTest#testGetGanancia*,CriptomonedaTest#testGetComisiones*",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 15
+    },
+    {
+      "name": "Tests: Rentabilidad y Break-Even (Criptomoneda)",
+      "setup": "",
+      "run": "mvn test -Dtest=CriptomonedaTest#testGetRentabilidad*,CriptomonedaTest#testGetPrecioBreakEven*,CriptomonedaTest#testGetEstado*",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 15
+    },
+    {
+      "name": "Tests: Búsqueda y Filtrado (Criptomoneda)",
+      "setup": "",
+      "run": "mvn test -Dtest=CriptomonedaTest#testObtener*",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 10
+    },
+    {
+      "name": "Tests: Gestión de Portafolio (Wallet)",
+      "setup": "",
+      "run": "mvn test -Dtest=WalletTest#testAgregar*,WalletTest#testBuscar*,WalletTest#testRegistrar*",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 10
+    },
+    {
+      "name": "Tests: Análisis de Portafolio (Wallet)",
+      "setup": "",
+      "run": "mvn test -Dtest=WalletTest#testCalcular*,WalletTest#testObtener*,WalletTest#testContar*",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 10
+    },
+    {
+      "name": "Todos los tests",
+      "setup": "",
+      "run": "mvn clean test",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 15,
+      "points": 5
+    }
+  ]
+}

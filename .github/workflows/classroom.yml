@@ -1,0 +1,58 @@
+name: GitHub Classroom Workflow
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    name: Autograding
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Cache Maven packages
+        uses: actions/cache@v3
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-m2
+
+      - name: Verify project structure
+        run: |
+          echo "Verificando estructura del proyecto..."
+          ls -la
+          echo "Verificando archivos de código fuente..."
+          ls -la src/main/java/edu/eam/ingesoft/fundamentos/criptomonedas/ || echo "Directorio no encontrado"
+
+      - name: Compile project
+        run: mvn clean compile
+
+      - name: Run autograding
+        uses: education/autograding@v1
+        continue-on-error: true
+
+      - name: Generate report
+        if: always()
+        run: |
+          echo "==================================="
+          echo "REPORTE DE COMPILACIÓN"
+          echo "==================================="
+          echo "Proyecto compilado exitosamente"
